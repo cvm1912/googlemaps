@@ -23,5 +23,25 @@ Geocoding are basically 2 types
 
 Backend kya karega?
 
+* Address "India Gate, New Delhi" Google Geocoding API me bhejega.
+* API se result aayega: { "lat": 28.6129, "lng": 77.2295 }
+* Ab backend database me ye lat/lng store karega aur driver ko map par point karega.
 
+Real-life outcome:
+Aapne sirf address likha, but driver ke phone me exact pin location dikh gaya
 
+2. Reverse Geocoding (Latitude/Longitude → Address)
+
+📍 Scenario:
+* Aap apna live GPS location share karte ho WhatsApp pe.
+* Phone GPS se backend ko data milta hai: ➡️ 28.6139, 77.2090
+* Ye numbers user ke liye samajhna mushkil hai 😅.
+
+Backend kya karega?
+* Google Reverse Geocoding API ko lat/lng bhejega.
+* API se output aayega:{ "formatted_address": "Connaught Place, New Delhi, Delhi 110001,India" }
+* Ab backend frontend ko ye human-readable address bhej dega.
+
+Real-life outcome:
+Instead of "28.6139, 77.2090", aapke dost ko dikhai diya:
+➡️ "Near Connaught Place, New Delhi"
